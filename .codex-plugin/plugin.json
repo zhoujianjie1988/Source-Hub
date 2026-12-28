@@ -1,0 +1,21 @@
+{
+  "name": "source-hub",
+  "version": "1.0.0",
+  "description": "Local-first External Information Source Governance & Routing plugin (double-channel physical isolation, 4D source catalog, demand routing, health & privacy audit).",
+  "author": {
+    "name": "zhoujianjie1988"
+  },
+  "repository": "https://github.com/zhoujianjie1988/Source-Hub",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Source-Hub",
+    "shortDescription": "External information source governance, routing & isolation",
+    "defaultPrompt": [
+      "List managed external sources and their 4D boundaries",
+      "Route my research demand to the best available external source",
+      "Run a read-only health check and privacy audit on the source hub"
+    ]
+  }
+}

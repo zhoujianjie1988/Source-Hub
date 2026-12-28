@@ -1,0 +1,46 @@
+{
+  "name": "source-hub",
+  "version": "1.0.0",
+  "description": "Zero-dependency, local-first External Information Source Governance & Routing Orca Plugin",
+  "license": "MIT",
+  "author": "zhoujianjie1988",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhoujianjie1988/Source-Hub.git"
+  },
+  "homepage": "https://github.com/zhoujianjie1988/Source-Hub#readme",
+  "bugs": {
+    "url": "https://github.com/zhoujianjie1988/Source-Hub/issues"
+  },
+  "bin": {
+    "source-hub": "./bin/source-hub.mjs",
+    "source-hub-mcp": "./mcp/server.mjs"
+  },
+  "files": [
+    "orca-plugin.json",
+    ".claude-plugin/",
+    ".codex-plugin/",
+    ".mcp.json",
+    "assets/",
+    "bin/",
+    "bot/",
+    "kit/",
+    "mcp/",
+    "scripts/",
+    "skills/",
+    "src/",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/core-cli-mcp.test.mjs",
+    "audit": "node bin/source-hub.mjs audit .",
+    "setup:bot": "node scripts/setup-bot.mjs",
+    "install:skill": "node scripts/install-advisor-skill.mjs"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "source-hub",
+  "name": "Source-Hub（外源管理工作台）",
+  "version": "1.0.0",
+  "description": "本地优先的外部信息源治理与路由工作台：双通道物理隔离、4D 源档案、双栏需求路由、健康巡检、脱敏审计与开箱蓝图库。",
+  "icon": "assets/icon.png",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "main": "src/worker.ts",
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "notifications:show" },
+    { "kind": "settings:own" },
+    { "kind": "storage:own" }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "source-hub",
+        "title": "外源管理",
+        "icon": "globe",
+        "entry": "src/panel.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "source-summary",
+        "text": "Sources: --",
+        "icon": "book",
+        "tone": "neutral",
+        "tooltip": "点击刷新外源检索库状态",
+        "command": "sourceHub.refresh"
+      }
+    ],
+    "commands": [
+      {
+        "id": "sourceHub.refresh",
+        "title": "Source-Hub: 刷新外源库与巡检"
+      }
+    ],
+    "settings": [
+      {
+        "key": "sourcesDir",
+        "type": "string",
+        "default": "",
+        "title": "外源库目录",
+        "description": "留空时默认使用 ~/.orca/sources（独立于 Obsidian Vault，看板严格只读）。"
+      },
+      {
+        "key": "botName",
+        "type": "string",
+        "default": "外源管理",
+        "title": "治理 Bot 名称",
+        "description": "负责隔离代查与源治理的 Orca Bot 名称，默认「外源管理」。"
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "source_hub",
+        "command": "node",
+        "args": ["mcp/server.mjs"]
+      }
+    ]
+  }
+}

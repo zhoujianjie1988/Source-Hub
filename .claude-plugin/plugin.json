@@ -1,0 +1,18 @@
+{
+  "name": "source-hub",
+  "displayName": "Source-Hub",
+  "version": "1.0.0",
+  "description": "Local-first External Information Source Governance & Routing plugin with double-channel physical isolation, 4D taxonomy, routing simulator, health checks, and privacy audit.",
+  "author": {
+    "name": "zhoujianjie1988"
+  },
+  "repository": "https://github.com/zhoujianjie1988/Source-Hub",
+  "license": "MIT",
+  "skills": "./skills",
+  "mcpServers": {
+    "source_hub": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.mjs"]
+    }
+  }
+}

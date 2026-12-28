@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "source_hub": {
+      "command": "node",
+      "args": ["./mcp/server.mjs"]
+    }
+  }
+}
